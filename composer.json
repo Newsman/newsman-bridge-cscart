@@ -1,0 +1,55 @@
+{
+    "name": "newsman/newsman-bridge-cscart",
+    "description": "Use the NewsMAN PHP SDK inside a CS-Cart add-on: the API client from the add-on settings, the proxy of the store, calls written to the CS-Cart logs",
+    "type": "library",
+    "keywords": ["newsman", "cs-cart", "email", "newsletter", "sms"],
+    "license": "MIT",
+    "require": {
+        "php": ">=7.4",
+        "newsman/newsman-sdk-php": "^1.0"
+    },
+    "require-dev": {
+        "friendsofphp/php-cs-fixer": "^3.64",
+        "phpunit/phpunit": "^9.6",
+        "pimple/pimple": "^3.2"
+    },
+    "suggest": {
+        "pimple/pimple": "For ServiceProvider; CS-Cart ships it"
+    },
+    "autoload": {
+        "psr-4": {
+            "Newsman\\Bridge\\CsCart\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Newsman\\Bridge\\CsCart\\Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "test": "phpunit",
+        "cs": "php-cs-fixer fix --dry-run --diff",
+        "cs:fix": "php-cs-fixer fix",
+        "check": [
+            "@cs",
+            "@test"
+        ]
+    },
+    "repositories": [
+        {
+            "type": "vcs",
+            "url": "https://github.com/Newsman/newsman-sdk-php.git",
+            "no-api": true
+        }
+    ],
+    "minimum-stability": "dev",
+    "prefer-stable": true,
+    "extra": {
+        "branch-alias": {
+            "dev-main": "1.0.x-dev"
+        }
+    },
+    "config": {
+        "sort-packages": true
+    }
+}
